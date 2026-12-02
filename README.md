@@ -1,10 +1,44 @@
 # AnotherTypora
 
-AnotherTypora 是用于 macOS 的只读 Markdown 阅读器。正文与图片保留在原有文件夹中。
+**[下载 AnotherTypora 1.0 Mac 版（ZIP）](https://github.com/xichen0257/AnotherTypora/releases/download/v1.0/AnotherTypora-1.0-macOS-arm64.zip)** · Apple 芯片 · macOS 14 或更高版本
 
-## 行为约定
+AnotherTypora 是一个离线 Markdown 阅读器。你可以打开一篇笔记，或打开整个项目文件夹，通过文件树和文章大纲连续阅读。应用以只读方式显示原文件，支持本地图片、表格和代码高亮。
 
-这是新项目，初始仓库为空。以下约定由正式应用持有，测试只负责验证。
+## 我的 Mac 可以用吗？
+
+点开屏幕左上角的苹果菜单  →「关于本机」，查看芯片和 macOS 版本。**搭载 Apple 芯片（M 系列）且运行 macOS 14 Sonoma 或更高版本**的 Mac 可以使用此安装包。如果显示的是 Intel 处理器，此安装包不兼容。
+
+## 安装并打开第一篇文档
+
+1. 点击本页顶部的下载链接，双击下载好的 ZIP 文件解压。
+2. 在 Finder 中将解压得到的 **AnotherTypora.app** 拖入「应用程序」文件夹，然后从那里双击打开。
+3. 按 **⌘O** 选择一个 Markdown 文件开始阅读。要浏览整个文件夹，按 **⇧⌘O**，也可以把文件夹拖进阅读器窗口。
+
+若希望以后双击 `.md` 文件就用 AnotherTypora 阅读，在 Finder 中选中一个 `.md` 文件，按 **⌘I** 打开「显示简介」，在「打开方式」中选 **AnotherTypora**，点击「全部更改…」并确认。
+
+## 首次打开时遇到系统提示
+
+- **系统询问是否打开从互联网下载的应用**：确认是从本项目下载后，点击「打开」。
+- **系统提示无法验证开发者，或 Apple 无法检查应用是否包含恶意软件**：1.0 版采用本地签名，尚未经过 Apple 公证。如果确认下载来源并信任此版本，先关闭提示，再进入「系统设置 → 隐私与安全性」，找到 AnotherTypora 对应的「仍要打开」，点击并按提示确认。
+- **系统明确提示应用已损坏或会损坏电脑**：停止打开该副本，按对应的系统提示处理。[Apple 官方说明：在 Mac 上安全地打开 App](https://support.apple.com/zh-cn/102445)
+
+## 阅读快捷键
+
+| 操作 | 快捷键 |
+| --- | --- |
+| 查找当前文章中的文字 | ⌘F，回车 / ⇧回车切换匹配，Esc 关闭 |
+| 跟随文内链接后返回上一篇 | ⌘[ |
+| 从磁盘重新读取当前文档 | ⌘R |
+| 显示或收起侧栏 | ⌘⌥S |
+
+## 从源码构建
+
+在 Apple 芯片 Mac 上安装 Xcode Command Line Tools 后，在仓库根目录运行 `./scripts/build.sh`，生成的应用位于 `build/AnotherTypora.app`。运行 `./scripts/test.sh` 可执行集成测试。
+
+源码内置 markdown-it 14.1.0 和 highlight.js 11.11.1，构建与测试均可离线运行。[第三方许可证](Resources/vendor)
+
+<details>
+<summary>开发与测试约定</summary>
 
 | 约定 | 负责组件与交接 | 验证 |
 | --- | --- | --- |
@@ -14,13 +48,6 @@ AnotherTypora 是用于 macOS 的只读 Markdown 阅读器。正文与图片保�
 | 读取失败可恢复 | 保留失败路径，提供重新选择入口。图片失败仅影响该图片。 | 验证缺失文件、图片和重新打开。 |
 | 文件关联由用户决定 | 应用注册为 Markdown 查看器，系统默认打开方式由 Finder 管理。 | 从安装包冷启动打开非默认路径。 |
 
-## 本地使用
+</details>
 
-运行 `./scripts/build.sh` 会生成 `build/AnotherTypora.app`。将它复制到个人「应用程序」文件夹即可使用。运行 `./scripts/test.sh` 执行集成测试。构建需要 Apple 芯片 Mac 和 Xcode Command Line Tools；阅读时只需应用本身。
-
-- ⌘O 打开文档，⇧⌘O 打开文件夹，也可直接拖入窗口。
-- ⌘F 在正文中查找，回车 / ⇧回车切换匹配，Esc 关闭查找。
-- ⌘[ 返回上一篇，⌘R 从磁盘重新读取，⌘⌥S 显示或收起侧栏。
-- 在 Finder 中右键 Markdown 文件，选择「打开方式」中的 AnotherTypora。若希望双击默认使用它，可在「显示简介 → 打开方式」中更改。
-
-源码内置 markdown-it 14.1.0 和 highlight.js 11.11.1，许可证位于 Resources/vendor。构建与测试均可离线运行。
+本项目由 OpenAI Codex 协助开发和测试。
