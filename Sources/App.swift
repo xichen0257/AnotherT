@@ -66,11 +66,11 @@ final class ReaderApp: NSObject, NSApplicationDelegate {
             entry.keyEquivalentModifierMask = flags
             return entry
         }
-        let appMenu = menu("AnotherTypora")
-        _ = item(appMenu, "关于 AnotherTypora", #selector(NSApplication.orderFrontStandardAboutPanel(_:)), "")
+        let appMenu = menu("AnotherT")
+        _ = item(appMenu, "关于 AnotherT", #selector(NSApplication.orderFrontStandardAboutPanel(_:)), "")
         appMenu.addItem(.separator())
-        _ = item(appMenu, "隐藏 AnotherTypora", #selector(NSApplication.hide(_:)), "h")
-        _ = item(appMenu, "退出 AnotherTypora", #selector(NSApplication.terminate(_:)), "q")
+        _ = item(appMenu, "隐藏 AnotherT", #selector(NSApplication.hide(_:)), "h")
+        _ = item(appMenu, "退出 AnotherT", #selector(NSApplication.terminate(_:)), "q")
         let fileMenu = menu("文件")
         _ = item(fileMenu, "打开文档…", #selector(pickFile), "o", self)
         _ = item(fileMenu, "打开文件夹…", #selector(pickFolder), "o", self, [.command, .shift])

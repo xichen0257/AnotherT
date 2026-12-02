@@ -1,8 +1,8 @@
-# AnotherTypora
+# AnotherT
 
-**[下载 AnotherTypora 1.0 Mac 版（ZIP）](https://github.com/xichen0257/AnotherTypora/releases/download/v1.0/AnotherTypora-1.0-macOS-arm64.zip)** · Apple 芯片 · macOS 14 或更高版本
+**[下载 AnotherT 1.0.1 Mac 版（ZIP）](https://github.com/xichen0257/AnotherT/releases/download/v1.0.1/AnotherT-1.0.1-macOS-arm64.zip)** · Apple 芯片 · macOS 14 或更高版本
 
-AnotherTypora 是一个离线 Markdown 阅读器。你可以打开一篇笔记，或打开整个项目文件夹，通过文件树和文章大纲连续阅读。应用以只读方式显示原文件，支持本地图片、表格和代码高亮。
+AnotherT 是一个离线 Markdown 阅读器。你可以打开一篇笔记，或打开整个项目文件夹，通过文件树和文章大纲连续阅读。应用以只读方式显示原文件，支持本地图片、表格和代码高亮。
 
 ## 我的 Mac 可以用吗？
 
@@ -11,15 +11,15 @@ AnotherTypora 是一个离线 Markdown 阅读器。你可以打开一篇笔记�
 ## 安装并打开第一篇文档
 
 1. 点击本页顶部的下载链接，双击下载好的 ZIP 文件解压。
-2. 在 Finder 中将解压得到的 **AnotherTypora.app** 拖入「应用程序」文件夹，然后从那里双击打开。
+2. 在 Finder 中将解压得到的 **AnotherT.app** 拖入「应用程序」文件夹，然后从那里双击打开。
 3. 按 **⌘O** 选择一个 Markdown 文件开始阅读。要浏览整个文件夹，按 **⇧⌘O**，也可以把文件夹拖进阅读器窗口。
 
-若希望以后双击 `.md` 文件就用 AnotherTypora 阅读，在 Finder 中选中一个 `.md` 文件，按 **⌘I** 打开「显示简介」，在「打开方式」中选 **AnotherTypora**，点击「全部更改…」并确认。
+若希望以后双击 `.md` 文件就用 AnotherT 阅读，在 Finder 中选中一个 `.md` 文件，按 **⌘I** 打开「显示简介」，在「打开方式」中选 **AnotherT**，点击「全部更改…」并确认。
 
 ## 首次打开时遇到系统提示
 
 - **系统询问是否打开从互联网下载的应用**：确认是从本项目下载后，点击「打开」。
-- **系统提示无法验证开发者，或 Apple 无法检查应用是否包含恶意软件**：1.0 版采用本地签名，尚未经过 Apple 公证。如果确认下载来源并信任此版本，先关闭提示，再进入「系统设置 → 隐私与安全性」，找到 AnotherTypora 对应的「仍要打开」，点击并按提示确认。
+- **系统提示无法验证开发者，或 Apple 无法检查应用是否包含恶意软件**：1.0.1 版采用本地签名，尚未经过 Apple 公证。如果确认下载来源并信任此版本，先关闭提示，再进入「系统设置 → 隐私与安全性」，找到 AnotherT 对应的「仍要打开」，点击并按提示确认。
 - **系统明确提示应用已损坏或会损坏电脑**：停止打开该副本，按对应的系统提示处理。[Apple 官方说明：在 Mac 上安全地打开 App](https://support.apple.com/zh-cn/102445)
 
 ## 阅读快捷键
@@ -33,7 +33,7 @@ AnotherTypora 是一个离线 Markdown 阅读器。你可以打开一篇笔记�
 
 ## 从源码构建
 
-在 Apple 芯片 Mac 上安装 Xcode Command Line Tools 后，在仓库根目录运行 `./scripts/build.sh`，生成的应用位于 `build/AnotherTypora.app`。运行 `./scripts/test.sh` 可执行集成测试。
+在 Apple 芯片 Mac 上安装 Xcode Command Line Tools 后，在仓库根目录运行 `./scripts/build.sh`，生成的应用位于 `build/AnotherT.app`。运行 `./scripts/test.sh` 可执行集成测试。
 
 源码内置 markdown-it 14.1.0 和 highlight.js 11.11.1，构建与测试均可离线运行。[第三方许可证](Resources/vendor)
 
@@ -47,6 +47,7 @@ AnotherTypora 是一个离线 Markdown 阅读器。你可以打开一篇笔记�
 | 导航状态属于窗口 | 每次导航通过文档标识验证来源。返回位置和标题锚点随目标传递，大纲由已渲染的标题产生。 | 验证重复标题、跳转、返回位置及文件夹切换。 |
 | 读取失败可恢复 | 保留失败路径，提供重新选择入口。图片失败仅影响该图片。 | 验证缺失文件、图片和重新打开。 |
 | 文件关联由用户决定 | 应用注册为 Markdown 查看器，系统默认打开方式由 Finder 管理。 | 从安装包冷启动打开非默认路径。 |
+| 应用改名后延续 Finder 关联 | 安装包、可执行文件、菜单和下载文件使用当前产品名。系统继续使用初版的 bundle identifier 和 Markdown 类型声明识别同一阅读器。 | 测试安装包标识和显示名，再用 Finder 默认打开一个新建的中文路径文档，核对接收文件的安装路径和窗口标题。 |
 
 </details>
 

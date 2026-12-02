@@ -51,7 +51,7 @@ final class ReaderWindow: NSObject, WKScriptMessageHandler, WKNavigationDelegate
         window = NSWindow(contentRect: NSRect(x: 0, y: 0, width: 1030, height: 730),
                           styleMask: [.titled, .closable, .miniaturizable, .resizable], backing: .buffered, defer: false)
         super.init()
-        window.title = "AnotherTypora"
+        window.title = "AnotherT"
         window.minSize = NSSize(width: 610, height: 400)
         window.isReleasedWhenClosed = false
         window.contentView = web

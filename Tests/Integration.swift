@@ -120,10 +120,18 @@ struct Run {
     @MainActor static func main() {
         let application = NSApplication.shared
         application.setActivationPolicy(.accessory)
-        let project = FileManager.default.temporaryDirectory.appendingPathComponent("AnotherTypora-" + UUID().uuidString)
+        let project = FileManager.default.temporaryDirectory.appendingPathComponent("AnotherT-" + UUID().uuidString)
         Task { @MainActor in
             do {
-                let suite = Integration(bundle: URL(fileURLWithPath: CommandLine.arguments[1]), project: project)
+                let url = URL(fileURLWithPath: CommandLine.arguments[1])
+                guard let bundle = Bundle(url: url),
+                      bundle.bundleIdentifier == "local.anothertypora.reader",
+                      bundle.object(forInfoDictionaryKey: "CFBundleDisplayName") as? String == "AnotherT",
+                      let executable = bundle.executableURL, executable.lastPathComponent == "AnotherT",
+                      FileManager.default.isExecutableFile(atPath: executable.path)
+                else { throw TestFailure(description: "安装包的应用身份、显示名或可执行文件不正确") }
+                print("PASS 安装包保留应用身份并使用新名称")
+                let suite = Integration(bundle: url, project: project)
                 try await suite.run()
                 try FileManager.default.removeItem(at: project)
                 exit(0)

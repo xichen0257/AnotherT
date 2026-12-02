@@ -2,9 +2,9 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 cache="$PWD/build/module-cache"
-app="$PWD/build/AnotherTypora.app/Contents"
+app="$PWD/build/AnotherT.app/Contents"
 mkdir -p "$cache" "$app/MacOS" "$app/Resources"
-swiftc -target arm64-apple-macos14.0 -O -module-cache-path "$cache" Sources/*.swift -o "$app/MacOS/AnotherTypora"
+swiftc -target arm64-apple-macos14.0 -O -module-cache-path "$cache" Sources/*.swift -o "$app/MacOS/AnotherT"
 cp Resources/Info.plist "$app/Info.plist"
 cp Resources/index.html Resources/reader.js Resources/reader.css "$app/Resources/"
 ditto Resources/vendor "$app/Resources/vendor"
@@ -12,4 +12,4 @@ swift -module-cache-path "$cache" scripts/icon.swift "$app/Resources/Reader.icns
 plutil -lint "$app/Info.plist"
 codesign --force --sign - "$app/.."
 codesign --verify --strict "$app/.."
-echo "$PWD/build/AnotherTypora.app"
+echo "$PWD/build/AnotherT.app"
