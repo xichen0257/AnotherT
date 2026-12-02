@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src reader://image; font-src 'none'; connect-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="vendor/github.min.css" media="(prefers-color-scheme:light)">
+<link rel="stylesheet" href="vendor/github-dark.min.css" media="(prefers-color-scheme:dark)">
+<link rel="stylesheet" href="reader.css"><title>AnotherTypora</title>
+<script defer src="vendor/markdown-it.min.js"></script><script defer src="vendor/highlight.min.js"></script><script defer src="reader.js"></script>
+</head><body>
+<svg class="symbols" xmlns="http://www.w3.org/2000/svg"><defs>
+<symbol id="i-book" viewBox="0 0 24 24"><path d="M3 4.5c3-.8 6-.1 9 1.7 3-1.8 6-2.5 9-1.7v14c-3-.8-6-.1-9 1.7-3-1.8-6-2.5-9-1.7zM12 6.2v14"/></symbol>
+<symbol id="i-side" viewBox="0 0 24 24"><rect x="3" y="4.5" width="18" height="15" rx="2"/><path d="M9 5v14"/></symbol>
+<symbol id="i-back" viewBox="0 0 24 24"><path d="m14.5 5-7 7 7 7"/></symbol>
+<symbol id="i-find" viewBox="0 0 24 24"><circle cx="10" cy="10" r="6.5"/><path d="m15 15 6 6"/></symbol>
+<symbol id="i-folder" viewBox="0 0 24 24"><path d="M2.8 7V5.5A1.5 1.5 0 0 1 4.3 4H10l2 3h7.7a1.5 1.5 0 0 1 1.5 1.5v10a1.5 1.5 0 0 1-1.5 1.5H4.3a1.5 1.5 0 0 1-1.5-1.5z"/></symbol>
+<symbol id="i-file" viewBox="0 0 24 24"><path d="M5 3h9l5 5v13H5zM14 3v6h5M8 13h8M8 16h6"/></symbol>
+<symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 8V3H3v13h5"/></symbol>
+</defs></svg>
+<header><button id="side" class="icon" title="显示或隐藏侧栏 (⌘⌥S)" aria-label="显示或隐藏侧栏"><svg><use href="#i-side"/></svg></button>
+<button id="back" class="icon" title="返回上一篇 (⌘[)" aria-label="返回上一篇" disabled><svg><use href="#i-back"/></svg></button>
+<span class="divider"></span><span id="location">AnotherTypora</span><span class="spacer"></span>
+<button id="pick" title="打开文档 (⌘O)"><svg><use href="#i-file"/></svg>打开文档</button>
+<button id="search" class="icon" title="查找 (⌘F)" aria-label="查找" disabled><svg><use href="#i-find"/></svg></button></header>
+<div id="layout"><aside id="sidebar" hidden><nav aria-label="侧栏视图"><button id="filesTab">文件树</button><button id="outlineTab">大纲</button></nav>
+<section id="files"><div class="side-title"><span id="rootName">文件夹</span><button id="pickFolder" class="icon" title="打开文件夹" aria-label="打开文件夹"><svg><use href="#i-folder"/></svg></button></div><div id="tree"></div></section>
+<section id="outline" hidden><div class="side-title">文章大纲</div><div id="headings"></div></section></aside>
+<main><div id="findbar" hidden><label for="query">查找</label><input id="query" type="search" autocomplete="off" spellcheck="false"><output id="count"></output><button id="prev" title="上一个" aria-label="上一个匹配">↑</button><button id="next" title="下一个" aria-label="下一个匹配">↓</button><button id="closeFind" title="关闭查找" aria-label="关闭查找">×</button></div>
+<div id="viewport" tabindex="0"><div id="welcome" class="landing"><div class="book"><svg><use href="#i-book"/></svg></div>
+<h1 id="welcomeTitle">AnotherTypora</h1><p id="intro">将 Markdown 文档或文件夹拖到这里阅读。</p>
+<div class="actions"><button id="welcomeFile" class="primary">打开文档</button><button id="welcomeFolder">打开文件夹</button></div></div>
+<article id="article" hidden></article><div id="failure" class="landing" hidden><h1>无法打开</h1><p id="failedPath"></p><p id="reason"></p><button id="retry">重新选择…</button></div>
+</div></main></div></body></html>
